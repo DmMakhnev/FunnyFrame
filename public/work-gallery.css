@@ -1,0 +1,13 @@
+.assembly-ribbon button[aria-pressed=true],.assembly-ribbon .active{outline:2px solid #659edd;outline-offset:-2px}
+.batch-panel .check input{width:16px;height:16px;flex-shrink:0}.batch-panel .check{display:flex;align-items:center;gap:6px}
+.intention-grid,.process-main,.batch-panel,.scene-assembly{min-width:0}
+.example-preview{max-width:760px;margin:12px auto}.example-preview img{display:block;width:100%;height:240px;object-fit:contain;border-radius:12px;background:#1a2532}.example-preview span{display:block;font-size:11px;padding:7px;text-align:center}
+.preview-image{display:block;padding:0;width:100%;height:100%}.preview-image img{object-fit:contain}
+html[data-theme=dark] .assembly-refs button{background:#263c54;color:#d9eaff;border-color:#587b9f}
+html[data-theme=dark] .mobile-work{background:#1b2938;color:#b5c6db;border-color:#3a4b60}
+html[data-theme=dark] .mobile-work summary{background:#1b2938;color:#b5c6db}
+html[data-theme=dark] .photo-preview{background:#152331;color:#bfd6ef}
+html[data-theme=dark] .photo-view-tools button,html[data-theme=dark] .photo-view-tools a{color:#badbff}
+html[data-theme=dark] .photo-ribbon-item{background:#1e3045;color:#d4e5f8}
+html[data-theme=dark] .photo-ribbon-item small{color:#bfd1e7}
+.batch-panel[data-batch-complete=true] .batch-toolbar,.batch-panel[data-batch-complete=true] .batch-review,.batch-panel[data-batch-complete=true]>.input-hint{display:none}

@@ -1,0 +1,11 @@
+[Unit]
+Description=Verified FunnyFrame pilot backup
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/flock --nonblock /run/funnyframe-backup.lock /bin/sh /opt/funnyframe/current/deploy/backup.sh
+TimeoutStartSec=15min
+UMask=0077
+

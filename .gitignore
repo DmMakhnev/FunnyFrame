@@ -1,0 +1,12 @@
+data/
+work/
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+*.sqlite*
+*.key
+*.pem
+*.zip
+*.tar.gz

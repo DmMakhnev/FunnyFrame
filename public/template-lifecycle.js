@@ -1,0 +1,3 @@
+export function templateSignature(t={}){return JSON.stringify(['type','title','prompt','ratio','style','image_size','resolution','duration','participants','separate_name','sample_id','before_id','background_id'].map(k=>String(t[k]??t[k.replace('_id','')]?.source_id??'')).concat([JSON.stringify(t.actions||[])]));}
+export function templateChanged(t,baseline){return baseline!==null&&templateSignature(t)!==baseline;}
+export function hasTemplateDraft(d,p){if(!p)return false;const fields=['type','title','prompt','ratio','style','image_size','resolution','duration','participants','separate_name','actions','sample','before','background'];return fields.some(k=>JSON.stringify(d[k]??null)!==JSON.stringify(p[k]??null));}

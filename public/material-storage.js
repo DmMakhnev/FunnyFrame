@@ -1,0 +1,14 @@
+import {fileSize} from './media-viewer.js';
+export function storageIcon(name){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${name==='save'?'M4 3h13l4 4v14H3V3ZM7 3v6h10V3M7 21v-8h10v8':name==='star'?'m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z':'M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5'}"/></svg>`;}
+export function storageIcons(a,E,I=storageIcon){
+ const favorite=a.storage_status==='favorite',saved=favorite||a.storage_status==='saved'||!a.storage_status,disabled=!a.user_id;
+ return `<span class="photo-storage-icons" role="group" aria-label="Сохранение материала"><button class="photo-save-icon" data-storage-id="${E(a.id)}" data-storage-status="${favorite?'favorite':'saved'}" aria-label="Сохранить в библиотеке" title="${disabled?'Общий образец':saved?'Сохранено в библиотеке':'Сохранить в библиотеке'}" aria-pressed="${saved}" ${disabled?'disabled':''}>${I('save')}</button><button class="photo-favorite-icon" data-storage-id="${E(a.id)}" data-storage-status="${favorite?'saved':'favorite'}" aria-label="${favorite?'Убрать из избранного':'В избранное'}" title="${disabled?'Общий образец':favorite?'Убрать из избранного':'В избранное'}" aria-pressed="${favorite}" ${disabled?'disabled':''}>${I('star')}</button></span>`;
+}
+export function storageClass(a){return 'storage-'+(a.storage_status||'saved');}
+export function storageMark(a){return a.deleted?'Материал удалён':a.storage_status==='favorite'?'★':a.storage_status==='trash'?'▤':'✓';}
+
+export function storageMeter(usage){
+ if(!usage)return '';
+ const n=usage.total_bytes,limit=usage.limit_bytes,scale=limit?Math.max(limit,n):Math.max(1,n),pct=x=>100*x/scale;
+ return `<section class="storage-meter" aria-label="Заполнение хранилища"><div class="storage-meter-title"><span>${usage.count} файлов · ${fileSize(n)}${limit?' из '+fileSize(limit):' · лимит пока не задан'}</span><button class="text-button" data-storage-trash>Корзина: ${fileSize(usage.trash_bytes)}</button></div><svg class="storage-bar" viewBox="0 0 100 9" preserveAspectRatio="none" role="img" aria-label="Сохранённое: ${fileSize(usage.saved_bytes)}, избранное: ${fileSize(usage.favorite_bytes)}, корзина: ${fileSize(usage.trash_bytes)}"><rect class="storage-saved" x="0" y="0" width="${pct(usage.saved_bytes)}" height="9"/><rect class="storage-favorite" x="${pct(usage.saved_bytes)}" y="0" width="${pct(usage.favorite_bytes)}" height="9"/><rect class="storage-trash" x="${pct(usage.saved_bytes+usage.favorite_bytes)}" y="0" width="${pct(usage.trash_bytes)}" height="9"/></svg>${limit&&n>=limit*.85?'<p class="input-hint">Хранилище заполняется. Просмотрите корзину и сохраните нужные материалы перед очисткой.</p>':''}</section>`;
+}

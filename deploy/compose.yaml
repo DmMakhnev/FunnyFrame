@@ -1,0 +1,58 @@
+name: funnyframe
+services:
+  app:
+    build:
+      context: ..
+    image: funnyframe:${RELEASE_ID:-local}
+    init: true
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 2g
+    cpus: 1.5
+    pids_limit: 128
+    stop_grace_period: 360s
+    environment:
+      WORKSHOP_ORIGIN: https://${DOMAIN:-funnyframe.ru}
+      WORKSHOP_HTTPS: "1"
+      WORKSHOP_PUBLIC: "1"
+      WORKSHOP_PROXY_TOKEN: ${WORKSHOP_PROXY_TOKEN:?Set a private proxy token}
+    volumes:
+      - ${STATE_DIR:-/srv/funnyframe}/data:/data
+      - ${STATE_DIR:-/srv/funnyframe}/backups:/backups
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    expose: ["4317"]
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:4317/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 20s
+      timeout: 5s
+      start_period: 20s
+    logging:
+      options:
+        max-size: 10m
+        max-file: "3"
+  web:
+    image: caddy:2
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: 0.25
+    environment:
+      DOMAIN: ${DOMAIN:-funnyframe.ru}
+      WORKSHOP_PROXY_TOKEN: ${WORKSHOP_PROXY_TOKEN:?Set a private proxy token}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${STATE_DIR:-/srv/funnyframe}/caddy-data:/data
+      - ${STATE_DIR:-/srv/funnyframe}/caddy-config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+    logging:
+      options:
+        max-size: 10m
+        max-file: "3"

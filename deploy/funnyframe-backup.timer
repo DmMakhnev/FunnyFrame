@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily FunnyFrame pilot backup
+
+[Timer]
+OnCalendar=*-*-* 00:30:00 UTC
+Persistent=true
+AccuracySec=1min
+Unit=funnyframe-backup.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,42 @@
+.preview-overlay{position:relative;top:auto;margin:0;background:var(--media-mat);border-radius:11px}
+.preview-overlay .gallery-preview-heading{position:absolute;top:7px;left:8px;right:8px;z-index:3;min-height:28px;height:28px;flex-wrap:nowrap;color:white;background:#102234b8;border-radius:6px;padding:0 6px}
+.preview-overlay .gallery-preview-heading strong{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.preview-overlay .gallery-preview-heading button{color:white;min-width:32px;padding:5px}
+.preview-overlay .photo-view-tools{position:absolute;top:auto;bottom:8px;right:8px;left:auto;z-index:5;display:flex;gap:8px;min-height:46px;padding:2px 4px;margin:0;border:1px solid #ffffff50;border-radius:10px;background:#10223499;backdrop-filter:blur(5px);color:white;box-shadow:0 2px 8px #0003}
+.preview-overlay .photo-view-tools>button,.preview-overlay .photo-view-tools>a,.preview-overlay .photo-storage-icons>button,.preview-overlay .material-info-popover>summary{width:44px;height:44px;min-width:44px;min-height:44px;max-width:none;max-height:none;flex:0 0 44px;padding:10px;margin:0;box-sizing:border-box;color:#fff}
+.preview-overlay .photo-view-tools svg{width:24px;height:24px}
+.preview-overlay .photo-storage-icons{height:44px;gap:8px}
+.material-info-popover{position:static;padding:0;font-size:12px;line-height:1.5}
+.material-info-popover>summary{display:flex;align-items:center;justify-content:center;list-style:none;border-radius:6px;font-size:26px;cursor:pointer}
+.material-info-popover>summary::-webkit-details-marker{display:none}
+.material-info-popover[open]>summary{background:#ffffff25}
+.material-info-popover .material-facts{position:absolute;right:0;bottom:calc(100% + 8px);width:min(310px,calc(100vw - 64px));max-width:none;padding:12px;margin:0;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);box-shadow:0 4px 18px #0005;font-size:12px;line-height:1.6;overflow-wrap:anywhere;z-index:8}
+.preview-overlay:has(.process-media video) .photo-view-tools{bottom:8px}
+.preview-overlay:has(.process-media video) .process-media{padding-bottom:58px;box-sizing:border-box}
+.preview-overlay .process-media{position:relative;border-radius:11px;overflow:hidden}
+.preview-overlay .material-info-popover>summary,.photo-view-tools .material-info-popover>summary{width:44px;height:44px;min-width:44px;min-height:44px;padding:10px;box-sizing:border-box}
+.image-viewer .zoom-tools{position:relative}
+.photo-view-tools:has(.material-info-popover){position:relative}
+.preview-overlay .photo-view-tools:has(.material-info-popover){position:absolute}
+.preview-overlay .photo-view-tools .material-download.icon-button{width:44px;height:44px;min-width:44px;max-width:none;min-height:44px;max-height:none;padding:10px}
+.photo-execution-hint{margin:8px 0;font-size:11px;color:var(--muted-ink);line-height:1.5}.photo-execution-hint p{margin:6px 0}
+
+dialog.media-preview .zoom-tools .material-facts{position:fixed;right:20px;bottom:85px}
+
+/* A zoomed bitmap must never determine the dialog or toolbar geometry. */
+dialog.media-preview[open]{position:fixed;inset:auto;margin:0;left:var(--media-left,8px);top:var(--media-top,8px);width:var(--media-width,calc(100vw - 16px));height:var(--media-height,calc(100dvh - 16px));max-width:none;max-height:none;overscroll-behavior:none}
+dialog.media-preview .modal-body{min-width:0;min-height:0;overflow:hidden}
+dialog.media-preview .image-viewer{min-width:0;min-height:0;flex:1 1 0;overflow:hidden}
+dialog.media-preview.preview-expanded .zoom-scroll{flex:1 1 0;min-width:0;min-height:0;height:0;max-height:none;contain:strict;overflow:auto;overflow-anchor:none;touch-action:none}
+dialog.media-preview .zoom-stage{height:max-content;min-height:100%;overflow-anchor:none}
+dialog.media-preview .modal-head{flex-shrink:0;min-height:44px}
+dialog.media-preview .modal-head button{width:44px;height:44px;min-width:44px;min-height:44px;flex-basis:44px}
+dialog.media-preview .zoom-tools{flex-shrink:0;overscroll-behavior:contain;touch-action:pan-x}
+
+/* Each side occupies its own half, including transparent pixels and letterboxing. */
+.photo-comparison{isolation:isolate;min-height:0}
+.photo-comparison .comparison-before{clip-path:inset(0 calc(100% - var(--compare-split)) 0 0)}
+.photo-preview .photo-comparison img{position:absolute;inset:0;width:100%;height:100%;max-height:100%;object-fit:contain;object-position:center}
+
+@keyframes media-view-open{from{opacity:.35;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:no-preference){dialog.media-preview[open] .modal-body{animation:media-view-open .18s ease-out}}

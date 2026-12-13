@@ -1,0 +1,12 @@
+**
+!Dockerfile
+!package.json
+!server.mjs
+!lib/
+!lib/**
+!defaults/
+!defaults/**
+!public/
+!public/**
+!scripts/
+!scripts/**

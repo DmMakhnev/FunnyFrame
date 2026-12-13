@@ -1,0 +1,13 @@
+{
+  "data_dir": "../data",
+  "user_id": "REPLACE_WITH_OWNER_ID",
+  "operation": "direct_fantasy",
+  "models": [
+    {"name": "Gemini — текущий промпт", "connection_id": "REPLACE_WITH_GEMINI_CONNECTION_ID"},
+    {"name": "DeepSeek — тот же промпт", "connection_id": "REPLACE_WITH_DEEPSEEK_CONNECTION_ID"}
+  ],
+  "cases": [
+    {"name": "Исходник 1 / малый масштаб / повтор 1", "source_id": "REPLACE_WITH_ASSET_ID", "controls": {"freedom": 33, "connection": 100, "humor": 0, "grotesque": 0}, "animate": true, "duration": 5},
+    {"name": "Исходник 1 / малый масштаб / повтор 2", "source_id": "REPLACE_WITH_ASSET_ID", "controls": {"freedom": 33, "connection": 100, "humor": 0, "grotesque": 0}, "animate": true, "duration": 5}
+  ]
+}

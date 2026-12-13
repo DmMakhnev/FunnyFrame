@@ -1,0 +1,12 @@
+{$DOMAIN:funnyframe.ru} {
+    encode zstd gzip
+    request_body {
+        max_size 24MB
+    }
+    @setup path /api/setup
+    respond @setup 403
+    reverse_proxy app:4317 {
+        header_up X-Funnyframe-Proxy {$WORKSHOP_PROXY_TOKEN}
+        header_up X-Funnyframe-Client-IP {remote_host}
+    }
+}
